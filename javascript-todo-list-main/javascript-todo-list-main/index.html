@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow Pro — Industry-grade glassmorphic task workspace with Kanban board, subtasks, Pomodoro focus timer, priorities, due dates, search, and multi-theme frosted glass UI. Developed by Sahil Gondaliya.">
+    <meta name="author" content="Sahil Gondaliya">
+    <title>TaskFlow Pro | Glass Workspace — Sahil Gondaliya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Rich Animated Mesh & Aurora Background -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-noise"></div>
+    </div>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- App Shell -->
+    <div class="workspace">
+
+        <!-- Glass Sidebar -->
+        <aside id="sidebar" class="sidebar glass-panel" aria-label="Workspace navigation">
+            <div class="sidebar-top">
+                <!-- Brand -->
+                <div class="brand">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#8b5cf6"/>
+                                    <stop offset="100%" stop-color="#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="32" height="32" rx="9" fill="url(#logoGrad)"/>
+                            <path d="M9.5 16.5L14 21L22.5 11.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <div class="brand-name-row">
+                            <span class="brand-name">Task<span>Flow</span></span>
+                            <span class="pro-badge">PRO</span>
+                        </div>
+                        <span class="brand-sub">Glass Workspace</span>
+                    </div>
+                    <button type="button" id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close navigation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Smart Views -->
+                <nav class="nav-section" aria-label="Smart views">
+                    <span class="nav-label">Workspace</span>
+                    <button type="button" class="nav-item active" data-view="all">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                        <span>All Tasks</span>
+                        <span class="nav-count" id="navAll">0</span>
+                    </button>
+
+                    <button type="button" class="nav-item" data-view="today">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                        <span>Today</span>
+                        <span class="nav-count" id="navToday">0</span>
+                    </button>
+
+                    <button type="button" class="nav-item" data-view="upcoming">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span>Upcoming</span>
+                        <span class="nav-count" id="navUpcoming">0</span>
+                    </button>
+
+                    <button type="button" class="nav-item" data-view="starred">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <span>Starred</span>
+                        <span class="nav-count" id="navStarred">0</span>
+                    </button>
+
+                    <button type="button" class="nav-item" data-view="overdue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span>Overdue</span>
+                        <span class="nav-count nav-danger" id="navOverdue">0</span>
+                    </button>
+
+                    <button type="button" class="nav-item" data-view="completed">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <span>Completed</span>
+                        <span class="nav-count nav-success" id="navCompleted">0</span>
+                    </button>
+                </nav>
+
+                <!-- Categories -->
+                <nav class="nav-section" aria-label="Categories">
+                    <span class="nav-label">Categories</span>
+                    <button type="button" class="nav-item cat-item" data-cat="personal">
+                        <span class="cat-dot dot-personal"></span>
+                        <span>Personal</span>
+                        <span class="nav-count" id="catPersonal">0</span>
+                    </button>
+                    <button type="button" class="nav-item cat-item" data-cat="work">
+                        <span class="cat-dot dot-work"></span>
+                        <span>Work</span>
+                        <span class="nav-count" id="catWork">0</span>
+                    </button>
+                    <button type="button" class="nav-item cat-item" data-cat="study">
+                        <span class="cat-dot dot-study"></span>
+                        <span>Study</span>
+                        <span class="nav-count" id="catStudy">0</span>
+                    </button>
+                    <button type="button" class="nav-item cat-item" data-cat="health">
+                        <span class="cat-dot dot-health"></span>
+                        <span>Health</span>
+                        <span class="nav-count" id="catHealth">0</span>
+                    </button>
+                    <button type="button" class="nav-item cat-item" data-cat="shopping">
+                        <span class="cat-dot dot-shopping"></span>
+                        <span>Shopping</span>
+                        <span class="nav-count" id="catShopping">0</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+                <!-- Mini Completion Card -->
+                <div class="mini-progress glass-inset">
+                    <div class="mini-ring-wrap">
+                        <svg class="mini-ring" viewBox="0 0 56 56" aria-hidden="true">
+                            <circle class="ring-track" cx="28" cy="28" r="22"></circle>
+                            <circle class="ring-fill" id="progressRingFill" cx="28" cy="28" r="22"></circle>
+                        </svg>
+                        <strong id="progressPercent">0%</strong>
+                    </div>
+                    <div class="mini-progress-info">
+                        <span class="mini-title">Productivity</span>
+                        <span class="mini-sub" id="miniProgressText">0 of 0 completed</span>
+                    </div>
+                </div>
+
+                <!-- Focus Timer Quick Launch -->
+                <button type="button" id="openTimerBtn" class="focus-launch-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15 15"></polyline>
+                    </svg>
+                    <span>Focus Timer</span>
+                    <span class="timer-pill" id="sidebarTimerBadge">25:00</span>
+                </button>
+
+                <!-- Developer Badge -->
+                <div class="sidebar-dev">
+                    <div class="dev-avatar" aria-hidden="true">SG</div>
+                    <div class="dev-meta">
+                        <span class="dev-label">Developed by</span>
+                        <strong class="dev-name">Sahil Gondaliya</strong>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Content -->
+        <main class="main-area">
+
+            <!-- Top Glass Command Bar -->
+            <header class="topbar glass-panel">
+                <div class="topbar-left">
+                    <button type="button" id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open navigation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div>
+                        <p class="eyebrow">
+                            <span class="live-dot" aria-hidden="true"></span>
+                            <span id="currentDate">WORKSPACE</span>
+                        </p>
+                        <h1 id="viewTitle">All Tasks</h1>
+                        <p class="subtitle" id="greetingText">Stay focused and organize your day effortlessly.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <!-- Glass Theme Switcher (3 Modes) -->
+                    <div class="theme-switcher glass-inset" role="group" aria-label="Glass theme selector">
+                        <button type="button" class="theme-btn" data-set-theme="light" title="Light Glass" aria-label="Light glass theme">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="theme-btn active" data-set-theme="dark" title="Obsidian Glass" aria-label="Dark glass theme">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="theme-btn" data-set-theme="aurora" title="Aurora Glass" aria-label="Aurora glass theme">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button type="button" id="shortcutsBtn" class="icon-btn" title="Keyboard Shortcuts (?)" aria-label="Keyboard shortcuts">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
+                        </svg>
+                    </button>
+
+                    <button type="button" id="exportBtn" class="icon-btn" title="Export JSON backup" aria-label="Export tasks">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+
+                    <label class="icon-btn" title="Import JSON backup" aria-label="Import tasks">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <input type="file" id="importInput" accept="application/json,.json" hidden>
+                    </label>
+                </div>
+            </header>
+
+            <!-- Stats Row -->
+            <section class="stats-grid" aria-label="Task metrics">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon icon-purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Total</span>
+                        <strong class="stat-value" id="statTotal">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon icon-cyan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">In Progress</span>
+                        <strong class="stat-value" id="statInProgress">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon icon-green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Completed</span>
+                        <strong class="stat-value" id="statCompleted">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon icon-rose">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Overdue</span>
+                        <strong class="stat-value" id="statOverdue">0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Composer Card -->
+            <section class="composer glass-panel" aria-label="Create new task">
+                <form id="taskForm" class="task-form" novalidate>
+                    <div class="composer-main">
+                        <div class="input-wrapper">
+                            <input
+                                type="text"
+                                id="taskInput"
+                                placeholder="Create a task... (Press N to focus, Enter to add)"
+                                autocomplete="off"
+                                maxlength="120"
+                                aria-label="Task title"
+                                required>
+                            <span class="char-counter" id="charCounter">0/120</span>
+                        </div>
+                        <button type="submit" class="primary-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span>Add Task</span>
+                        </button>
+                    </div>
+
+                    <div class="composer-meta">
+                        <label class="meta-chip">
+                            <span>Priority</span>
+                            <select id="taskPriority" aria-label="Priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </label>
+
+                        <label class="meta-chip">
+                            <span>Category</span>
+                            <select id="taskCategory" aria-label="Category">
+                                <option value="personal" selected>Personal</option>
+                                <option value="work">Work</option>
+                                <option value="study">Study</option>
+                                <option value="health">Health</option>
+                                <option value="shopping">Shopping</option>
+                            </select>
+                        </label>
+
+                        <label class="meta-chip">
+                            <span>Status</span>
+                            <select id="taskStatus" aria-label="Status">
+                                <option value="todo" selected>To Do</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="done">Done</option>
+                            </select>
+                        </label>
+
+                        <label class="meta-chip">
+                            <span>Due</span>
+                            <input type="date" id="taskDueDate" aria-label="Due date">
+                        </label>
+
+                        <button type="button" id="toggleNoteBtn" class="ghost-chip" aria-expanded="false" aria-controls="noteWrapper">
+                            + Note / Details
+                        </button>
+                    </div>
+
+                    <div id="noteWrapper" class="note-wrapper hidden">
+                        <textarea
+                            id="taskNote"
+                            rows="2"
+                            maxlength="240"
+                            placeholder="Add description, links, or checklist context..."
+                            aria-label="Task notes"></textarea>
+                    </div>
+
+                    <p id="formError" class="form-error hidden" role="alert"></p>
+                </form>
+            </section>
+
+            <!-- Control Bar (Search, Sort, View Switch, Bulk) -->
+            <section class="control-bar glass-panel" aria-label="Search and view controls">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search tasks, notes, categories... (Ctrl+K)"
+                        autocomplete="off"
+                        aria-label="Search tasks">
+                    <kbd class="search-kbd">/</kbd>
+                    <button type="button" id="clearSearch" class="clear-search-btn hidden" aria-label="Clear search">&times;</button>
+                </div>
+
+                <div class="control-group">
+                    <select id="sortSelect" class="glass-select" aria-label="Sort tasks">
+                        <option value="custom">Sort: Manual</option>
+                        <option value="newest">Sort: Newest</option>
+                        <option value="oldest">Sort: Oldest</option>
+                        <option value="priority">Sort: Priority</option>
+                        <option value="dueDate">Sort: Due Date</option>
+                        <option value="alpha">Sort: A–Z</option>
+                    </select>
+
+                    <!-- List / Board Switch -->
+                    <div class="layout-switch glass-inset" role="group" aria-label="Layout mode">
+                        <button type="button" class="layout-btn active" data-layout="list" title="List view">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                                <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                            </svg>
+                            <span>List</span>
+                        </button>
+                        <button type="button" class="layout-btn" data-layout="board" title="Kanban Board view">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="5" height="18" rx="1"/>
+                                <rect x="10" y="3" width="5" height="12" rx="1"/>
+                                <rect x="17" y="3" width="4" height="15" rx="1"/>
+                            </svg>
+                            <span>Board</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Action Bar -->
+            <div class="subbar">
+                <div class="active-filter-tags" id="activeFilterTags"></div>
+                <div class="bulk-actions">
+                    <button type="button" id="loadSampleBtn" class="text-btn">Load Demo Tasks</button>
+                    <button type="button" id="toggleAllBtn" class="text-btn">Complete All</button>
+                    <button type="button" id="clearCompleted" class="text-btn danger-btn">Clear Completed</button>
+                </div>
+            </div>
+
+            <!-- LIST VIEW -->
+            <section id="listViewSection" class="tasks-card glass-panel" aria-label="Task list view">
+                <ul id="taskList" class="task-list"></ul>
+            </section>
+
+            <!-- KANBAN BOARD VIEW -->
+            <section id="boardViewSection" class="board-grid hidden" aria-label="Kanban board view">
+                <div class="board-column glass-panel" data-column="todo">
+                    <header class="column-header">
+                        <span class="col-title"><span class="col-dot dot-todo"></span>To Do</span>
+                        <span class="col-count" id="colCountTodo">0</span>
+                    </header>
+                    <div class="column-dropzone" id="colTodo" data-status="todo"></div>
+                </div>
+
+                <div class="board-column glass-panel" data-column="in-progress">
+                    <header class="column-header">
+                        <span class="col-title"><span class="col-dot dot-progress"></span>In Progress</span>
+                        <span class="col-count" id="colCountProgress">0</span>
+                    </header>
+                    <div class="column-dropzone" id="colProgress" data-status="in-progress"></div>
+                </div>
+
+                <div class="board-column glass-panel" data-column="done">
+                    <header class="column-header">
+                        <span class="col-title"><span class="col-dot dot-done"></span>Done</span>
+                        <span class="col-count" id="colCountDone">0</span>
+                    </header>
+                    <div class="column-dropzone" id="colDone" data-status="done"></div>
+                </div>
+            </section>
+
+            <!-- Shared Empty State -->
+            <div id="emptyState" class="empty-state glass-panel">
+                <div class="empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path>
+                    </svg>
+                </div>
+                <h2 id="emptyTitle">Your workspace is ready</h2>
+                <p id="emptyDescription">Add your first task above, or load sample tasks to explore the List, Kanban Board, Subtasks, and Focus Timer.</p>
+                <button type="button" id="emptySampleBtn" class="primary-btn empty-cta">Load Demo Tasks</button>
+            </div>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <div class="credit-pill glass-panel">
+                    <span>Developed by</span>
+                    <strong>Sahil Gondaliya</strong>
+                </div>
+                <p class="footer-meta">
+                    TaskFlow Pro &bull; Pure HTML5, CSS3 &amp; JavaScript &bull; Auto-saved locally in your browser
+                </p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Pomodoro Focus Timer Modal -->
+    <div id="timerModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="timerTitle">
+        <div class="modal-card glass-panel">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">DEEP WORK MODE</span>
+                    <h2 id="timerTitle">Focus Timer</h2>
+                </div>
+                <button type="button" id="closeTimerBtn" class="icon-btn" aria-label="Close focus timer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </header>
+
+            <div class="timer-modes glass-inset" role="group" aria-label="Timer modes">
+                <button type="button" class="timer-mode active" data-minutes="25" data-mode="focus">Focus 25m</button>
+                <button type="button" class="timer-mode" data-minutes="5" data-mode="short">Short 5m</button>
+                <button type="button" class="timer-mode" data-minutes="15" data-mode="long">Long 15m</button>
+            </div>
+
+            <div class="timer-display">
+                <svg class="timer-svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle class="timer-track" cx="100" cy="100" r="88"></circle>
+                    <circle class="timer-progress" id="timerRing" cx="100" cy="100" r="88"></circle>
+                </svg>
+                <div class="timer-center">
+                    <strong id="timerClock">25:00</strong>
+                    <span id="timerStatusLabel">Ready to focus</span>
+                </div>
+            </div>
+
+            <div class="timer-controls">
+                <button type="button" id="timerStartBtn" class="primary-btn timer-main-btn">Start</button>
+                <button type="button" id="timerResetBtn" class="secondary-btn">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcutsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+        <div class="modal-card glass-panel">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">PRODUCTIVITY</span>
+                    <h2 id="shortcutsTitle">Keyboard Shortcuts</h2>
+                </div>
+                <button type="button" id="closeShortcutsBtn" class="icon-btn" aria-label="Close shortcuts">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </header>
+
+            <div class="shortcut-list">
+                <div class="shortcut-row"><span>New task input</span><kbd>N</kbd></div>
+                <div class="shortcut-row"><span>Search workspace</span><span><kbd>/</kbd> or <kbd>Ctrl+K</kbd></span></div>
+                <div class="shortcut-row"><span>Switch List / Board view</span><kbd>V</kbd></div>
+                <div class="shortcut-row"><span>Open Focus Timer</span><kbd>T</kbd></div>
+                <div class="shortcut-row"><span>Save inline edit</span><kbd>Enter</kbd></div>
+                <div class="shortcut-row"><span>Cancel edit / Close modal</span><kbd>Esc</kbd></div>
+                <div class="shortcut-row"><span>Show this dialog</span><kbd>?</kbd></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+        <span id="toastMessage"></span>
+        <button type="button" id="toastUndoBtn" class="toast-undo hidden">Undo</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
